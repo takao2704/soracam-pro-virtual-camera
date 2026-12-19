@@ -11,6 +11,8 @@ async def camera_api(http, args):
 
     async def request(method, path, **kwargs):
         async with http.request(method, API + path, allow_redirects=False, **kwargs) as response:
+            if method == "PATCH" and response.status == 204:
+                return None
             if response.status != 200:
                 raise RuntimeError(f"SORACOM HTTP {response.status}")
             return await response.json()
@@ -28,6 +30,8 @@ async def camera_api(http, args):
     async def call(method, path, **kwargs):
         result = await request(method, f"/sora_cam_2/sora_cam_pro/devices/{device}/{path}",
                                headers=headers, **kwargs)
+        if method == "PATCH" and result is None:
+            return None
         if result["deviceId"] != matches[0]["deviceId"]:
             raise RuntimeError("Unexpected camera in response")
         return result
