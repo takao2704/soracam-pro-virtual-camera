@@ -1,0 +1,5 @@
+aiohttp>=3.10,<4
+av>=14
+numpy>=1.26
+pyvirtualcam>=0.14
+yarl>=1.9
